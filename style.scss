@@ -1,0 +1,75 @@
+$widthDuck: 250px;
+$countDuck: 4;
+
+@for $i from 1 through $countDuck {
+  @keyframes duck-fly-#{$i} {
+    0% {
+      left: -$widthDuck;
+      top: random(90) * 1vh;
+    }
+
+    50% {
+      left: random(60) * 1vw;
+      top: random(90) * 1vh;
+    }
+
+    100% {
+      left: 100vw;
+      top: random(90) * 1vh;
+    }
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  counter-reset: count;
+  height: 100vh;
+  background-image: url(img/image1.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.duck-check {
+  position: absolute;
+  visibility: hidden;
+  left: -9999999px;
+
+  &:checked {
+    counter-increment: count;
+  }
+
+  &:checked~label {
+    display: none;
+  }
+}
+
+.duck {
+  position: absolute;
+
+  &__img {
+    width: $widthDuck;
+  }
+
+  @for $i from 1 through $countDuck {
+    &_#{$i} {
+      animation: duck-fly-#{$i} 10s ease-in #{$i}s both;
+    }
+  }
+}
+
+.counte-info {
+  position: absolute;
+  top: 14px;
+  right: 24px;
+
+  &::before {
+    content: counter(count);
+  }
+}
